@@ -1,11 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import {
-  getSugarRecords,
-  getFitnessRecords,
-  saveSugarRecord,
-  saveFitnessRecord,
-  clearAllData,
-} from "../utils/healthUtils";
+import { getSugarRecords,getFitnessRecords, saveSugarRecord, saveFitnessRecord, clearAllData,} from "../utils/healthUtils";
 
 const HealthContext = createContext();
 
