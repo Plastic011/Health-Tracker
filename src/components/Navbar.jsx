@@ -2,89 +2,75 @@ import React, { useState } from "react";
 import { useHealth } from "../context/HealthContext";
 
 const NAV_ITEMS = [
-  { id: "dashboard", label: "Dashboard", icon: "⊞" },
-  { id: "diabetes", label: "Blood Sugar", icon: "◉" },
-  { id: "fitness", label: "Fitness", icon: "◈" },
-  { id: "history", label: "History", icon: "≡" },
+  { id: "dashboard", label: "Home",        emoji: "🏠" },
+  { id: "diabetes",  label: "Blood Sugar", emoji: "🩸" },
+  { id: "fitness",   label: "Fitness",     emoji: "🏃" },
+  { id: "history",   label: "History",     emoji: "📈" },
 ];
 
+/* ── Top bar ── */
+export const TopBar = () => (
+  <div style={{
+    background: "rgba(255,255,255,0.72)",
+    backdropFilter: "blur(20px)",
+    WebkitBackdropFilter: "blur(20px)",
+    borderBottom: "1px solid rgba(255,255,255,0.9)",
+    padding: "14px 20px",
+    position: "sticky", top: 0, zIndex: 100,
+    display: "flex", justifyContent: "space-between", alignItems: "center",
+  }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <div style={{
+        width: 36, height: 36, borderRadius: 10,
+        background: "linear-gradient(135deg,#4A6CF7,#7B5CF7)",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        fontSize: 18,
+      }}>❤️</div>
+      <span style={{ fontSize: 17, fontWeight: 800, color: "#1a1f36" }}>HealthTrack</span>
+    </div>
+    <div style={{
+      width: 36, height: 36, borderRadius: "50%",
+      background: "linear-gradient(135deg,#4A6CF7,#7B5CF7)",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      color: "#fff", fontSize: 13, fontWeight: 700,
+    }}>You</div>
+  </div>
+);
+
+/* ── Bottom navigation ── */
 const Navbar = () => {
   const { activePage, setActivePage } = useHealth();
-  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <nav style={{
-      background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-      boxShadow: "0 4px 24px rgba(102,126,234,0.25)"
-    }} className="sticky top-0 z-50">
-      <div className="max-w-5xl mx-auto px-5 py-0 flex items-center justify-between h-16">
-        {/* Logo */}
-        <div className="flex items-center gap-3">
-          <div style={{
-            background: "rgba(255,255,255,0.2)",
-            borderRadius: "10px",
-            width: 36, height: 36,
-            display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 18
-          }}>⚡</div>
-          <div>
-            <p className="text-white font-bold text-base leading-tight">HealthTracker</p>
-            <p style={{ color: "rgba(255,255,255,0.65)", fontSize: 11 }}>Diabetes & Fitness</p>
-          </div>
-        </div>
-
-        {/* Desktop Nav */}
-        <ul className="hidden md:flex items-center gap-1">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.id}>
-              <button
-                onClick={() => setActivePage(item.id)}
-                style={activePage === item.id ? {
-                  background: "rgba(255,255,255,0.22)",
-                  color: "#fff",
-                  borderRadius: 10,
-                } : {
-                  color: "rgba(255,255,255,0.72)",
-                  borderRadius: 10,
-                }}
-                className="px-4 py-2 text-sm font-medium transition-all flex items-center gap-2 hover:bg-white hover:bg-opacity-10"
-              >
-                <span style={{ fontSize: 13 }}>{item.icon}</span>
-                {item.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden text-white p-2 rounded-lg"
-          style={{ background: "rgba(255,255,255,0.15)" }}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? "✕" : "☰"}
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div style={{ background: "rgba(255,255,255,0.97)", borderTop: "1px solid rgba(255,255,255,0.2)" }}
-          className="md:hidden px-4 py-3 space-y-1">
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => { setActivePage(item.id); setMenuOpen(false); }}
-              style={activePage === item.id ? {
-                background: "linear-gradient(135deg, #667eea22, #764ba222)",
-                color: "#667eea"
-              } : { color: "#475569" }}
-              className="w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3"
-            >
-              <span>{item.icon}</span>{item.label}
-            </button>
-          ))}
-        </div>
-      )}
+      position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)",
+      width: "100%", maxWidth: 520,
+      background: "rgba(255,255,255,0.82)",
+      backdropFilter: "blur(24px)",
+      WebkitBackdropFilter: "blur(24px)",
+      borderTop: "1px solid rgba(255,255,255,0.9)",
+      padding: "10px 20px 20px",
+      display: "flex", justifyContent: "space-around",
+      zIndex: 200,
+    }}>
+      {NAV_ITEMS.map((item) => {
+        const active = activePage === item.id;
+        return (
+          <button key={item.id}
+            onClick={() => setActivePage(item.id)}
+            style={{
+              display: "flex", flexDirection: "column", alignItems: "center", gap: 4,
+              cursor: "pointer", padding: "6px 16px", borderRadius: 12, border: "none",
+              background: active ? "#4A6CF7" : "transparent",
+              color: active ? "#fff" : "#8b93b5",
+              transition: "all 0.2s",
+              fontFamily: "inherit",
+            }}>
+            <span style={{ fontSize: 20 }}>{item.emoji}</span>
+            <span style={{ fontSize: 10, fontWeight: 600 }}>{item.label}</span>
+          </button>
+        );
+      })}
     </nav>
   );
 };

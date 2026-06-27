@@ -1,22 +1,22 @@
 import React from "react";
 
 const colorMap = {
-  green:  ["#22c55e", "#86efac"],
-  yellow: ["#f59e0b", "#fcd34d"],
-  red:    ["#f43f5e", "#fca5a5"],
-  blue:   ["#6366f1", "#a5b4fc"],
+  green:  "#22c55e",
+  yellow: "#f59e0b",
+  red:    "#EF4444",
+  blue:   "#4A6CF7",
 };
 
 const ProgressBar = ({ percent = 0, color = "blue" }) => {
-  const [from, to] = colorMap[color] || colorMap.blue;
+  const fill = colorMap[color] || colorMap.blue;
   return (
-    <div style={{ background: "#f1f5f9", borderRadius: 999, height: 8, overflow: "hidden" }}>
+    <div style={{ background: "#E5EAF7", borderRadius: 999, height: 6, overflow: "hidden" }}>
       <div style={{
         width: `${Math.min(percent, 100)}%`,
         height: "100%",
-        background: `linear-gradient(90deg, ${from}, ${to})`,
+        background: fill,
         borderRadius: 999,
-        transition: "width 0.5s ease"
+        transition: "width 0.5s ease",
       }} />
     </div>
   );

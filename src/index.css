@@ -1,228 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Sora:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body, #root {
-  width: 100%;
-  height: 100%;
-  font-family: 'Inter', 'Sora', sans-serif;
-}
-
-/* ===== MODERN GRADIENTS ===== */
-:root {
-  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --gradient-success: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
-  --gradient-warning: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  --gradient-info: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
-  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.15);
-  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.18);
-}
-
-/* ===== BACKGROUNDS ===== */
-body {
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  min-height: 100vh;
-}
-
-/* ===== CARDS ===== */
-.card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: var(--shadow-md);
-  padding: 24px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
-  border-color: rgba(102, 126, 234, 0.2);
-}
-
-/* ===== BUTTONS ===== */
-.btn-primary {
-  background: var(--gradient-primary);
-  color: white;
-  padding: 12px 28px;
-  border-radius: 12px;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
-}
-
-.btn-primary:active {
-  transform: translateY(0);
-}
-
-/* ===== INPUTS ===== */
-.input-modern {
-  width: 100%;
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 2px solid #e1e8ed;
-  font-size: 16px;
-  transition: all 0.3s ease;
+  width: 100%; height: 100%;
   font-family: 'Inter', sans-serif;
+  background: #dce8f5;
 }
 
-.input-modern:focus {
-  outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+:root {
+  --blue: #4A6CF7;
+  --blue-hover: #3451D1;
+  --blue-pale: #EEF2FF;
+  --blue-pale2: #E0E8FF;
+  --glass: rgba(255,255,255,0.72);
+  --glass2: rgba(255,255,255,0.55);
+  --border: rgba(255,255,255,0.9);
+  --border2: rgba(220,232,248,0.8);
+  --text: #1a1f36;
+  --text2: #5a6482;
+  --text3: #8b93b5;
+  --surface: #F4F8FF;
+  --radius: 18px;
 }
 
-/* ===== ANIMATIONS ===== */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(74,108,247,0.25); border-radius: 4px; }
 
-@keyframes glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.4); }
-  50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.8); }
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.animate-float { animation: float 3s ease-in-out infinite; }
-.animate-glow { animation: glow 2s ease-in-out infinite; }
-.animate-slide { animation: slideIn 0.5s ease-out; }
-.animate-fade { animation: fadeIn 0.5s ease-out; }
-
-/* ===== GRADIENT TEXT ===== */
-.gradient-text {
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font-weight: 700;
-}
-
-/* ===== STATS CARD ===== */
-.stat-card {
-  background: white;
-  border-radius: 20px;
-  padding: 20px;
-  border: 1px solid #e1e8ed;
-  position: relative;
-  overflow: hidden;
-}
-
-.stat-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--gradient-primary);
-}
-
-/* ===== PROGRESS BAR ===== */
-.progress-modern {
-  height: 12px;
-  border-radius: 12px;
-  background: #e1e8ed;
-  overflow: hidden;
-}
-
-.progress-modern::after {
-  content: '';
-  display: block;
-  height: 100%;
-  background: var(--gradient-primary);
-  border-radius: 12px;
-  transition: width 0.3s ease;
-}
-
-/* ===== BADGES ===== */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.badge-success {
-  background: rgba(86, 171, 47, 0.1);
-  color: #56ab2f;
-}
-
-.badge-warning {
-  background: rgba(245, 87, 108, 0.1);
-  color: #f5576c;
-}
-
-.badge-info {
-  background: rgba(79, 172, 254, 0.1);
-  color: #4facfe;
-}
-
-/* ===== SCROLLBAR ===== */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(102, 126, 234, 0.3);
-  border-radius: 4px;
-  transition: background 0.3s ease;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(102, 126, 234, 0.6);
-}
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 768px) {
-  .card {
-    padding: 16px;
-  }
-  
-  .btn-primary {
-    padding: 10px 20px;
-    font-size: 14px;
-  }
-}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
